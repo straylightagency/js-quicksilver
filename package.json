@@ -1,0 +1,13 @@
+{
+  "description": "A lightweight smooth scrolling engine for the browser.\n",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/vue"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

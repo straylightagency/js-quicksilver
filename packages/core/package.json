@@ -1,0 +1,42 @@
+{
+  "name": "@straylightagency/quicksilver",
+  "version": "1.0.0",
+  "description": "A lightweight smooth scrolling engine for the browser.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./*": "./src/*"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "private": false,
+  "dependencies": {
+    "@straylightagency/animate": "^1.1.1",
+    "@straylightagency/events": "^1.2.1",
+    "@straylightagency/utils": "^1.1.0"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "smooth-scroll",
+    "smooth-scrolling",
+    "scroll",
+    "scrolling",
+    "animation",
+    "browser"
+  ],
+  "author": "Anthony Pauwels (anthony@straylightagency.be)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/straylightagency/js-quicksilver.git"
+  },
+  "bugs": {
+    "url": "https://github.com/straylightagency/js-quicksilver/issues"
+  },
+  "homepage": "https://github.com/straylightagency/js-quicksilver#readme"
+}
