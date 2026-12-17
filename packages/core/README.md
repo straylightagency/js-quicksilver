@@ -310,23 +310,46 @@ This allows you to synchronize Quicksilver with an existing animation loop.
 | `onInput(delta)` | Sends an input delta to the scrolling engine. |
 | `canScrollNested(event, delta?)` | Checks whether a nested element can handle the scroll input. |
 
+
 ## Vue.js integration
 
-For Vue.js applications, use the dedicated [`@straylightagency/quicksilver-vue`](https://www.npmjs.com/package/@straylightagency/quicksilver-vue) package.
-
-It provides the `useQuicksilver()` composable, which exposes reactive scroll information and convenient methods for interacting with the engine.
-
-### Installation
+For Vue.js applications, install the dedicated [`@straylightagency/quicksilver-vue`](https://www.npmjs.com/package/@straylightagency/quicksilver-vue) package:
 
 ```bash
 npm install @straylightagency/quicksilver-vue
 ```
 
-The Vue package also provides access to the core Quicksilver API.
+The Vue package includes a Vue plugin, the `useQuicksilver()` composable, and re-exports the core API.
+
+### Plugin installation
+
+The plugin initializes the Quicksilver engine when the Vue application is installed. Pass the engine configuration as the second argument to `app.use()`:
+
+```js
+import { createApp } from 'vue';
+import Quicksilver from '@straylightagency/quicksilver-vue';
+
+import App from './App.vue';
+
+const app = createApp(App);
+
+app.use(Quicksilver, {
+    lerp: 0.1,
+    smoothWheel: true,
+    smoothTouch: true,
+});
+
+app.mount('#app');
+```
+
+The plugin automatically destroys the engine when the Vue application is unmounted, provided the Vue version supports the `app.onUnmount()` lifecycle hook. Otherwise, call `destroyQuicksilver()` manually when the application is disposed.
 
 ### useQuicksilver()
 
-```js
+Use the `useQuicksilver()` composable in any component to access reactive scroll information and methods:
+
+```vue
+<script setup>
 import { useQuicksilver } from '@straylightagency/quicksilver-vue';
 
 const {
@@ -339,40 +362,6 @@ const {
     scrollTo,
     start,
     stop,
-} = useQuicksilver();
-```
-
-The composable returns:
-
-| Property | Description |
-|---|---|
-| `scroll` | Reactive current scroll position. |
-| `velocity` | Reactive scroll velocity. |
-| `direction` | Reactive scroll direction. |
-| `progress` | Reactive scroll progress. |
-| `isScrolling` | Reactive interpolation-based scrolling state. |
-| `isSmooth` | Reactive smooth scrolling state. |
-| `scrollTo` | Programmatic scrolling function. |
-| `start` | Starts listening to scroll events for the current composable instance. |
-| `stop` | Stops listening to scroll events for the current composable instance. |
-
-The composable automatically subscribes when its component is mounted and removes its listener when the component is unmounted.
-
-Its `startQuicksilver()` and `stopQuicksilver()` methods only control the composable's own event subscription. They do not start or stop the global Quicksilver engine.
-
-### Vue component example
-
-```vue
-<script setup>
-import { useQuicksilver } from '@straylightagency/quicksilver-vue';
-
-const {
-    scroll,
-    velocity,
-    direction,
-    progress,
-    isScrolling,
-    scrollTo,
 } = useQuicksilver();
 </script>
 
@@ -394,20 +383,34 @@ const {
 </template>
 ```
 
-### Engine initialization
+The composable returns:
 
-The composable does not initialize the engine automatically.
+| Property | Description |
+|---|---|
+| `scroll` | Reactive current scroll position. |
+| `velocity` | Reactive scroll velocity. |
+| `direction` | Reactive scroll direction. |
+| `progress` | Reactive scroll progress. |
+| `isScrolling` | Reactive interpolation-based scrolling state. |
+| `isSmooth` | Reactive smooth scrolling state. |
+| `scrollTo` | Programmatic scrolling function. |
+| `start` | Starts listening to scroll events for the current composable instance. |
+| `stop` | Stops listening to scroll events for the current composable instance. |
 
-Register Quicksilver once at the application level:
+The composable automatically subscribes to scroll events when its component is mounted and removes its listener when the component is unmounted.
+
+Its `start()` and `stop()` methods only control the composable's own event subscription. They do not start or stop the global Quicksilver engine.
+
+### Using the core API
+
+The Vue package also re-exports the core API. You can initialize and control the engine manually instead of installing the plugin:
 
 ```js
-import { createApp } from 'vue';
 import {
     registerQuicksilver,
     destroyQuicksilver,
+    scrollTo,
 } from '@straylightagency/quicksilver-vue';
-
-import App from './App.vue';
 
 registerQuicksilver({
     lerp: 0.1,
@@ -415,14 +418,14 @@ registerQuicksilver({
     smoothTouch: true,
 });
 
-const app = createApp(App);
+// Use the core API...
+scrollTo('#contact');
 
-app.mount('#app');
-
-// When the application is destroyed
-app.unmount();
+// Destroy the engine when it is no longer needed.
 destroyQuicksilver();
 ```
+
+The composable does not initialize the engine automatically. When using `useQuicksilver()` without the plugin, make sure to call `registerQuicksilver()` before expecting scroll events.
 
 ## Contributing
 

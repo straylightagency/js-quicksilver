@@ -15,9 +15,12 @@ import {
     offScroll,
     scrollTo, raf
 } from "@straylightagency/quicksilver";
+
 import useQuicksilver from "./composables/useQuicksilver.js";
+import Quicksilver from "./plugin.js";
 
 export {
+    Quicksilver,
     useQuicksilver,
     registerQuicksilver,
     configureQuicksilver,
