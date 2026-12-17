@@ -58,7 +58,10 @@ let registeredOnScroll;
  * @return {void}
  */
 export function registerQuicksilver(options = {}) {
-    if (destroyed || registered) return;
+    if (registered) return;
+
+    destroyed = false;
+    running = true;
 
     configureQuicksilver(options);
 
@@ -68,9 +71,7 @@ export function registerQuicksilver(options = {}) {
     animatedScroll = readScroll();
     targetScroll = animatedScroll;
 
-    if (running) {
-        input.start();
-    }
+    input.start();
 
     registeredOnScroll = currentOptions.onScroll;
 
@@ -297,7 +298,7 @@ export function startQuicksilver() {
 export function destroyQuicksilver() {
     if ( destroyed ) return;
 
-    stop();
+    stopQuicksilver();
     destroyed = true;
 
     removeListeners();
