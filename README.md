@@ -50,7 +50,7 @@ Register Quicksilver with your preferred configuration:
 ```js
 import {
     registerQuicksilver,
-    destroy,
+    destroyQuicksilver,
 } from '@straylightagency/quicksilver';
 
 registerQuicksilver({
@@ -60,7 +60,7 @@ registerQuicksilver({
 });
 
 // Destroy the engine when it is no longer needed
-destroy();
+destroyQuicksilver();
 ```
 
 Quicksilver uses the browser window as its default scrolling container.
@@ -117,18 +117,18 @@ The engine automatically handles changes to its wrapper, orientation, and input 
 
 Quicksilver automatically observes window and wrapper resize events.
 
-However, when the content changes dynamically without a corresponding resize event, you can manually recalculate the scrolling dimensions using `refresh()`:
+However, when the content changes dynamically without a corresponding resize event, you can manually recalculate the scrolling dimensions using `refreshQuicksilver()`:
 
 ```js
-import { refresh } from '@straylightagency/quicksilver';
+import { refreshQuicksilver } from '@straylightagency/quicksilver';
 
 // Call after updating the page content
-refresh();
+refreshQuicksilver();
 ```
 
 This is particularly useful when working with page transitions, dynamically rendered content, or applications that replace parts of the DOM.
 
-`refresh()` returns `true` when the dimensions have changed and the engine has been updated. Otherwise, it returns `false`.
+`refreshQuicksilver()` returns `true` when the dimensions have changed and the engine has been updated. Otherwise, it returns `false`.
 
 ## Scrolling programmatically
 
