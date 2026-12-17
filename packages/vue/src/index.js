@@ -1,20 +1,40 @@
-import { registerQuicksilver, configureQuicksilver, wrapper, options, viewport, content, limit, scroll, isRunning, isDestroyed, refresh,
-    isScrolling, isSmooth, canScrollNested, destroy, offScroll, onceScroll, onInput, raf, start, stop, onScroll, scrollTo } from "@straylightagency/quicksilver";
+import {
+    registerQuicksilver,
+    configureQuicksilver,
+    startQuicksilver,
+    stopQuicksilver,
+    refreshQuicksilver,
+    destroyQuicksilver,
+    wrapper, options,
+    viewport, content,
+    limit, scroll,
+    isSmooth, isRunning,
+    isScrolling, isDestroyed,
+    canScrollNested, onInput,
+    onScroll, onceScroll,
+    offScroll,
+    scrollTo, raf
+} from "@straylightagency/quicksilver";
 import useQuicksilver from "./composables/useQuicksilver.js";
 
 export {
     useQuicksilver,
     registerQuicksilver,
     configureQuicksilver,
+    startQuicksilver,
+    stopQuicksilver,
+    refreshQuicksilver,
+    destroyQuicksilver,
+
+    scrollTo, raf,
+
     wrapper, options,
     viewport, content,
     limit, scroll,
-    isSmooth, isScrolling,
-    canScrollNested, destroy,
-    offScroll, onceScroll,
-    onInput, stop,
-    onScroll, scrollTo,
-    start, isDestroyed,
-    raf, isRunning,
-    refresh
+
+    isSmooth, isRunning,
+    isScrolling, isDestroyed,
+    canScrollNested, onInput,
+    onScroll, onceScroll,
+    offScroll
 };

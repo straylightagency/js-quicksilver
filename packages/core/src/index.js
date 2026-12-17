@@ -263,7 +263,7 @@ export function offScroll(callback) {
 /**
  * @return {void}
  */
-export function stop() {
+export function stopQuicksilver() {
     if ( ! running || destroyed ) return;
 
     velocity = 0;
@@ -277,7 +277,7 @@ export function stop() {
 /**
  * @return {void}
  */
-export function start() {
+export function startQuicksilver() {
     if ( running || destroyed ) return;
 
     running = true;
@@ -294,7 +294,7 @@ export function start() {
 /**
  * @return {void}
  */
-export function destroy() {
+export function destroyQuicksilver() {
     if ( destroyed ) return;
 
     stop();
@@ -315,7 +315,7 @@ export function destroy() {
 /**
  * @return {Boolean}
  */
-export function refresh() {
+export function refreshQuicksilver() {
     if (destroyed || !registered) return false;
 
     if (!resize()) return false;

@@ -1,5 +1,5 @@
 {
-  "description": "A lightweight smooth scrolling engine for the browser.\n",
+  "description": "A lightweight smooth scrolling engine for the browser.",
   "version": "1.0.0",
   "private": true,
   "type": "module",
