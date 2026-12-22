@@ -1,6 +1,6 @@
 {
   "description": "A lightweight smooth scrolling engine for the browser.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "workspaces": [

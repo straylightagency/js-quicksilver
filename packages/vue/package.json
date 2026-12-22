@@ -1,6 +1,6 @@
 {
   "name": "@straylightagency/quicksilver-vue",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A lightweight smooth scrolling engine for the browser.",
   "type": "module",
   "main": "src/index.js",
@@ -16,7 +16,7 @@
   },
   "private": false,
   "dependencies": {
-    "@straylightagency/quicksilver": "1.0.1"
+    "@straylightagency/quicksilver": "1.0.2"
   },
   "peerDependencies": {
     "vue": "^3.0.0"
