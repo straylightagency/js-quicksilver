@@ -615,11 +615,14 @@ function resize() {
  * @return {Number}
  */
 function writeScroll(value) {
-    const scroll = clamp( value, 0, limit() );
+    const scroll = clamp(value, 0, limit());
 
     if (isWindow) {
-        if (axis === 'y') window.scrollTo(window.scrollX, scroll);
-        else window.scrollTo(scroll, window.scrollY);
+        window.scrollTo({
+            left: axis === 'x' ? scroll : window.scrollX,
+            top: axis === 'y' ? scroll : window.scrollY,
+            behavior: 'instant',
+        });
     } else if (axis === 'y') {
         currentWrapper.scrollTop = scroll;
     } else {
